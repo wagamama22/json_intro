@@ -5,5 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>demonstrating javascript objects in different forms</title>
   </head>
-  <body></body>
+  <body>
+    <!-- <div><button id="addToStorage">add to local storage</button></div>
+    <br />
+    <div><button id="viewStorage">view local storage</button></div>
+    <br />
+    first: <input type="text" id="firstName" /> <br /><br />
+    last: <input type="text" id="lastName" /> <br /><br />
+    <script> -->
+    <!-- ============================================================= -->
+    <div><button id="gdt">get api data</button></div>
+    <br />
+    <div id="mdata"></div>
+    <br />
+    <div id="mjpeg"></div>
+    <script>
+      // const tstring = "This is a string";
+      // const tbool = true;
+      // const tnumber = 42;
+      // const tarray = ["apple", "banana", "orange"];
+      // const tobject = { name: "John", age: 30, city: "New York" };
+      // const tarray_in_object = {
+      //   fruits: tarray,
+      //   vegetables: ["carrot", "broccoli", "spinach"],
+      // };
+      // const tobject_in_array = [
+      //   { name: "Alice", age: 25 },
+      //   { name: "Bob", age: 35 },
+      //   { name: "Charlie", age: 45 },
+      // ];
+      // const temptyArray = [];
+      // // ways to access the value using the key
+      // temptyArray.fkey = "value1";
+      // temptyArray["Lkey"] = "value";
+      // //
+      // console.log((tarray.mynewObj = temptyArray));
+      // ===========================================================
+      // add items in the input field to localstorage
+      // const addToStorage = document.getElementById("addToStorage");
+      // addToStorage.addEventListener("click", () => {
+      //   const firstName = document.getElementById("firstName").value;
+      //   const lastName = document.getElementById("lastName").value;
+      //   const user = { firstName, lastName };
+      //   localStorage.setItem("userInput", JSON.stringify(user));
+      // });
+      // const viewStorage = document.getElementById("viewStorage");
+      // viewStorage.addEventListener("click", () => {
+      //   const userInput = localStorage.getItem("userInput");
+      //   if (userInput) {
+      //     const user = JSON.parse(userInput);
+      //     console.log(user);
+      //   }
+      // });
+      // ===========================================================
+      // fetch date from an api
+      const gdt = document.getElementById("gdt");
+      // console.log(gdt);
+      // const myevent = gdt.addEventListener("click", () => {
+      //   console.log("clicked");
+      // });
+      //  ajax call or request / api fetch
+      const displyData = () => {
+        console.log("button clicked");
+        const url = "https://randomuser.me/api/?results=1";
+        fetch(url)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`API request failed: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log(data);
+            // const stringifiedJsonData = JSON.stringify(data);
+            // console.log(stringifiedJsonData);
+            //   const mdata = document.getElementById("mdata");
+            //   mdata.innerHTML =
+            //     "first name: " +
+            //     data.record.firstName +
+            //     "<br />" +
+            //     "last name: " +
+            //     data["record"]["lastName"];
+            const mdata = document.getElementById("mdata");
+            // console.log(mdata);
+            mdata.innerHTML =
+              "first name: " +
+              data.results[0].name.title +
+              " " +
+              data.results[0].name.first +
+              "<br />" +
+              "last name: " +
+              data["results"][0]["name"]["last"];
+            const mjpeg = document.getElementById("mjpeg");
+            mjpeg.innerHTML = `<img src="${data.results[0].picture.large}" alt="User profile">`;
+          })
+          .catch((error) => {
+            console.error(error);
+            document.getElementById("mdata").textContent =
+              "Could not load user data.";
+          });
+      };
+      gdt.addEventListener("click", displyData);
+    </script>
+  </body>
 </html>
